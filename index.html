@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ดีลเที่ยวคุ้ม | ตั๋วเครื่องบิน โรงแรม บัตรเที่ยว</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- === STYLES === -->
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- === MARKUP === -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 id="site-title" class="text-xl font-bold text-slate-900"></h1>
+        <p id="site-tagline" class="text-sm text-slate-500"></p>
+      </div>
+      <span id="site-badge" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200"></span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <div id="category-filters" class="flex flex-wrap gap-2 mb-6"></div>
+    <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 px-4">
+    <p id="footer-note"></p>
+  </footer>
+
+  <!-- === CONFIG === -->
+  <script>
+    const CONFIG = {
+      siteName: "ดีลเที่ยวคุ้ม",
+      tagline: "คัดโปรตั๋วเครื่องบิน โรงแรมทำเลดี บัตรเข้าสถานที่ และ eSIM สำหรับคนวางแผนเที่ยว",
+      badgeText: "อัปเดตดีลท่องเที่ยวทุกวัน",
+      footerNote: "หน้าเพจรวมข้อมูลและโปรโมชันการท่องเที่ยวเพื่อประกอบการวางแผนเดินทาง"
+    };
+
+    const CATEGORIES = ["ทั้งหมด", "ตั๋วเครื่องบิน", "โรงแรม", "บัตรเที่ยว & eSIM"];
+
+    const DEALS = [
+      {
+        id: "tyo-flight-01",
+        category: "ตั๋วเครื่องบิน",
+        routeOrPlace: "กรุงเทพฯ (BKK) ↔ โตเกียว (NRT/HND)",
+        title: "เช็กเรตตั๋วบินตรง & ต่อเครื่องญี่ปุ่น",
+        detail: "เหมาะสำหรับวางแผนทริปโตเกียว ย่านชินจูกุ ชิบูย่า หรือต่อรถไฟไปโซนคันโต",
+        highlight: "รูทยอดนิยมตลอดปี",
+        url: "https://www.trip.com/"
+      },
+      {
+        id: "jp-hotel-01",
+        category: "โรงแรม",
+        routeOrPlace: "โตเกียว / โอซาก้า",
+        title: "คัดโรงแรมใกล้สถานีรถไฟ เดินทางสะดวก",
+        detail: "เน้นทำเลใกล้จุดขึ้นรถไฟและแหล่งของกิน เดินลากกระเป๋าไม่ไกล",
+        highlight: "ทำเลใกล้สถานี",
+        url: "https://www.agoda.com/"
+      },
+      {
+        id: "klook-pass-01",
+        category: "บัตรเที่ยว & eSIM",
+        routeOrPlace: "ญี่ปุ่น / เอเชีย",
+        title: "บัตรสวนสนุก บัตรรถไฟ และ eSIM พร้อมใช้",
+        detail: "จองล่วงหน้าไม่ต้องต่อแถวหน้างาน พร้อมเน็ตใช้งานต่างประเทศทันทีที่แลนดิ้ง",
+        highlight: "พร้อมใช้งานทันที",
+        url: "https://www.klook.com/"
+      }
+    ];
+  </script>
+
+  <!-- === LOGIC === -->
+  <script>
+    let activeCategory = "ทั้งหมด";
+
+    function initHeaderAndFooter() {
+      document.title = `${CONFIG.siteName} | ${CONFIG.tagline}`;
+      document.getElementById("site-title").textContent = CONFIG.siteName;
+      document.getElementById("site-tagline").textContent = CONFIG.tagline;
+      document.getElementById("site-badge").textContent = CONFIG.badgeText;
+      document.getElementById("footer-note").textContent = CONFIG.footerNote;
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = "";
+
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        const isActive = cat === activeCategory;
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.className = isActive
+          ? "px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-white transition"
+          : "px-4 py-1.5 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition";
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderDeals();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderDeals() {
+      const grid = document.getElementById("deals-grid");
+      grid.innerHTML = "";
+
+      const filtered = activeCategory === "ทั้งหมด"
+        ? DEALS
+        : DEALS.filter((item) => item.category === activeCategory);
+
+      filtered.forEach((deal) => {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs";
+
+        const topRow = document.createElement("div");
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex items-center justify-between gap-2 mb-3";
+
+        const catBadge = document.createElement("span");
+        catBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700";
+        catBadge.textContent = deal.category;
+
+        const tagBadge = document.createElement("span");
+        tagBadge.className = "text-xs font-medium text-sky-700";
+        tagBadge.textContent = deal.highlight;
+
+        metaRow.appendChild(catBadge);
+        metaRow.appendChild(tagBadge);
+
+        const placeEl = document.createElement("p");
+        placeEl.className = "text-xs text-slate-500 mb-1";
+        placeEl.textContent = deal.routeOrPlace;
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "text-base font-bold text-slate-900 mb-2";
+        titleEl.textContent = deal.title;
+
+        const detailEl = document.createElement("p");
+        detailEl.className = "text-sm text-slate-600 leading-relaxed mb-4";
+        detailEl.textContent = deal.detail;
+
+        topRow.appendChild(metaRow);
+        topRow.appendChild(placeEl);
+        topRow.appendChild(titleEl);
+        topRow.appendChild(detailEl);
+
+        const actionLink = document.createElement("a");
+        actionLink.href = deal.url;
+        actionLink.target = "_blank";
+        actionLink.rel = "noopener noreferrer";
+        actionLink.className = "inline-flex items-center justify-center w-full py-2 px-4 rounded-lg text-sm font-medium bg-sky-600 text-white hover:bg-sky-700 transition";
+        actionLink.textContent = "ดูรายละเอียดดีล";
+
+        card.appendChild(topRow);
+        card.appendChild(actionLink);
+        grid.appendChild(card);
+      });
+    }
+
+    initHeaderAndFooter();
+    renderFilters();
+    renderDeals();
+  </script>
+</body>
+</html>
