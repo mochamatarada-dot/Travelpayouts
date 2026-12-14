@@ -40,6 +40,7 @@
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
     <div id="category-filters" class="flex flex-wrap gap-2 mb-6"></div>
+    <div id="status-banner" class="hidden mb-4 px-4 py-2.5 rounded-lg text-xs bg-amber-50 text-amber-800 border border-amber-200"></div>
     <div id="deals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </main>
 
@@ -52,22 +53,14 @@
     const CONFIG = {
       siteName: "ดีลเที่ยวคุ้ม",
       tagline: "คัดโปรตั๋วเครื่องบิน โรงแรมทำเลดี บัตรเข้าสถานที่ และ eSIM สำหรับคนวางแผนเที่ยว",
-      badgeText: "อัปเดตดีลท่องเที่ยวทุกวัน",
-      footerNote: "หน้าเพจรวมข้อมูลและโปรโมชันการท่องเที่ยวเพื่อประกอบการวางแผนเดินทาง"
+      defaultBadgeText: "กำลังโหลดข้อมูลดีลล่าสุด...",
+      footerNote: "หน้าเพจรวมข้อมูลและโปรโมชันการท่องเที่ยวเพื่อประกอบการวางแผนเดินทาง",
+      dealsJsonPath: "./deals.json"
     };
 
     const CATEGORIES = ["ทั้งหมด", "ตั๋วเครื่องบิน", "โรงแรม", "บัตรเที่ยว & eSIM"];
 
-    const DEALS = [
-      {
-        id: "tyo-flight-01",
-        category: "ตั๋วเครื่องบิน",
-        routeOrPlace: "กรุงเทพฯ (BKK) ↔ โตเกียว (NRT/HND)",
-        title: "เช็กเรตตั๋วบินตรง & ต่อเครื่องญี่ปุ่น",
-        detail: "เหมาะสำหรับวางแผนทริปโตเกียว ย่านชินจูกุ ชิบูย่า หรือต่อรถไฟไปโซนคันโต",
-        highlight: "รูทยอดนิยมตลอดปี",
-        url: "https://www.trip.com/"
-      },
+    const STATIC_DEALS = [
       {
         id: "jp-hotel-01",
         category: "โรงแรม",
@@ -92,13 +85,41 @@
   <!-- === LOGIC === -->
   <script>
     let activeCategory = "ทั้งหมด";
+    let allDeals = [...STATIC_DEALS];
 
     function initHeaderAndFooter() {
       document.title = `${CONFIG.siteName} | ${CONFIG.tagline}`;
       document.getElementById("site-title").textContent = CONFIG.siteName;
       document.getElementById("site-tagline").textContent = CONFIG.tagline;
-      document.getElementById("site-badge").textContent = CONFIG.badgeText;
+      document.getElementById("site-badge").textContent = CONFIG.defaultBadgeText;
       document.getElementById("footer-note").textContent = CONFIG.footerNote;
+    }
+
+    async function loadBotDeals() {
+      const badgeEl = document.getElementById("site-badge");
+      const bannerEl = document.getElementById("status-banner");
+
+      try {
+        const response = await fetch(`${CONFIG.dealsJsonPath}?v=${Date.now()}`);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        const botDeals = Array.isArray(data.deals) ? data.deals : [];
+
+        allDeals = [...botDeals, ...STATIC_DEALS];
+        badgeEl.textContent = data.updated_at
+          ? `อัปเดตดีลล่าสุด: ${data.updated_at}`
+          : "อัปเดตดีลท่องเที่ยวทุกวัน";
+        bannerEl.classList.add("hidden");
+      } catch (err) {
+        allDeals = [...STATIC_DEALS];
+        badgeEl.textContent = "แสดงรายการแนะนำ (รอบอทอัปเดต)";
+        bannerEl.textContent = "ยังไม่มีข้อมูลไฟล์ deals.json จากบอทในรอบล่าสุด ระบบกำลังแสดงรายการแนะนำสำรอง";
+        bannerEl.classList.remove("hidden");
+      }
+
+      renderDeals();
     }
 
     function renderFilters() {
@@ -127,8 +148,8 @@
       grid.innerHTML = "";
 
       const filtered = activeCategory === "ทั้งหมด"
-        ? DEALS
-        : DEALS.filter((item) => item.category === activeCategory);
+        ? allDeals
+        : allDeals.filter((item) => item.category === activeCategory);
 
       filtered.forEach((deal) => {
         const card = document.createElement("article");
@@ -182,6 +203,7 @@
     initHeaderAndFooter();
     renderFilters();
     renderDeals();
+    loadBotDeals();
   </script>
 </body>
 </html>
