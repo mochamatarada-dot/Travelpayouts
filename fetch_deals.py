@@ -6,7 +6,6 @@ from datetime import datetime, timezone, timedelta
 API_TOKEN = os.environ.get("TP_API_TOKEN", "")
 MARKER = "820590"
 
-# รูทเป้าหมายที่คนไทยนิยม (เพิ่มหรือแก้รหัสสนามบินได้ตรงนี้)
 ROUTES = [
     {"code": "TYO", "name": "โตเกียว (ญี่ปุ่น)", "category": "ตั๋วเครื่องบิน"},
     {"code": "OSA", "name": "โอซาก้า (ญี่ปุ่น)", "category": "ตั๋วเครื่องบิน"},
@@ -15,6 +14,7 @@ ROUTES = [
     {"code": "HKG", "name": "ฮ่องกง", "category": "ตั๋วเครื่องบิน"},
     {"code": "SIN", "name": "สิงคโปร์", "category": "ตั๋วเครื่องบิน"},
 ]
+
 
 def fetch_cheapest_flight(destination_code):
     url = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
@@ -34,6 +34,7 @@ def fetch_cheapest_flight(destination_code):
         return data["data"][0]
     return None
 
+
 def build_deals():
     deals = []
     for route in ROUTES:
@@ -51,3 +52,10 @@ def build_deals():
             date_text = f"ไป {dep_date}" + (f" - กลับ {ret_date}" if ret_date else " (เที่ยวเดียว)")
             price = flight.get("price", 0)
             airline = flight.get("airline", "")
+
+            deals.append({
+                "id": f"bkk-{route['code'].lower()}",
+                "category": route["category"],
+                "routeOrPlace": f"กรุงเทพฯ (BKK) ↔ {route['name']}",
+                "title": f"ตั๋วเริ่มต้น {price:,} บาท ({airline})",
+                "detail": f"ช่วงเดินทาง: {date_text
