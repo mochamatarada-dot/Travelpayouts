@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-12-14 14:01 ICT",
+  "deals": [
+    {
+      "id": "bkk-tyo",
+      "category": "ตั๋วเครื่องบิน",
+      "routeOrPlace": "กรุงเทพฯ (BKK) - โตเกียว (ญี่ปุ่น)",
+      "title": "ตั๋วเริ่มต้น 4,855 บาท (ZG)",
+      "detail": "ช่วงเดินทาง: ไป 2027-02-10 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿4,855",
+      "url": "https://www.aviasales.com/search/BKK1002TYO1?t=ZG18023031001802331000000345BKKNRT_55cc8bf18513c7faede9a8b825c87084_11834&search_date=14122026&expected_price_uuid=01a272b9-cf37-8030-ee4e-7426712db7da&static_fare_key=TY%7CP1%7CH0%7CL1_1_30%7CCH0%7CR0%7CTBC1&itinerary_key=6W63mceGqRKC7HPtrHoyEA&expected_price_source=share&expected_price_currency=thb&expected_price=4855&marker=820590"
+    },
+    {
+      "id": "bkk-osa",
+      "category": "ตั๋วเครื่องบิน",
+      "routeOrPlace": "กรุงเทพฯ (BKK) - โอซาก้า (ญี่ปุ่น)",
+      "title": "ตั๋วเริ่มต้น 5,300 บาท (SL)",
+      "detail": "ช่วงเดินทาง: ไป 2027-04-14 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿5,300",
+      "url": "https://www.aviasales.com/search/BKK1404OSA1?t=SL18076716001807705800000450DMKKIX_474160e6d99b53ed3530233fe62eeda8_13051&search_date=07122026&expected_price_uuid=01a24f8b-7d68-8030-aed8-1112d6df6dc9&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Hw_KBGw9eLCjQ6QhtFkStA&expected_price_source=share&expected_price_currency=thb&expected_price=5300&marker=820590"
+    },
+    {
+      "id": "bkk-sel",
+      "category": "ตั๋วเครื่องบิน",
+      "routeOrPlace": "กรุงเทพฯ (BKK) - โซล (เกาหลีใต้)",
+      "title": "ตั๋วเริ่มต้น 4,743 บาท (VZ)",
+      "detail": "ช่วงเดินทาง: ไป 2027-07-27 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿4,743",
+      "url": "https://www.aviasales.com/search/BKK2707SEL1?t=VZ18166515001816678800000335BKKICN_57a8442e1af5a8de4d65c0b5504ea293_11561&search_date=14122026&expected_price_uuid=01a272c3-14ed-8031-653a-f8eb7d423003&static_fare_key=TY%7CP1%7CH1%7CL1_1_20%7CCH0%7CR0%7CTBC1&itinerary_key=ymaNx2F11CrV6zNZuDxSgA&expected_price_source=share&expected_price_currency=thb&expected_price=4743&marker=820590"
+    },
+    {
+      "id": "bkk-tpe",
+      "category": "ตั๋วเครื่องบิน",
+      "routeOrPlace": "กรุงเทพฯ (BKK) - ไทเป (ไต้หวัน)",
+      "title": "ตั๋วเริ่มต้น 2,748 บาท (VZ)",
+      "detail": "ช่วงเดินทาง: ไป 2027-09-12 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿2,748",
+      "url": "https://www.aviasales.com/search/BKK1209TPE1?t=VZ18207402001820757300000225BKKTPE_75120561111c376519394ee8f6916a5c_6721&search_date=13122026&expected_price_uuid=01a26da0-62bd-8040-a253-5679309f9f3a&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=XAgXKG7NeCd1tgc99S65lA&expected_price_source=share&expected_price_currency=thb&expected_price=2748&marker=820590"
+    },
+    {
+      "id": "bkk-hkg",
+      "category": "ตั๋วเครื่องบิน",
+      "routeOrPlace": "กรุงเทพฯ (BKK) - ฮ่องกง",
+      "title": "ตั๋วเริ่มต้น 2,740 บาท (SL)",
+      "detail": "ช่วงเดินทาง: ไป 2027-07-14 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿2,740",
+      "url": "https://www.aviasales.com/search/BKK1407HKG1?t=SL18155568001815570300000165DMKHKG_67a7c0a3cff9de6e4ced5aefd790a460_6707&search_date=08122026&expected_price_uuid=01a2566c-64a3-8031-64e5-cfa94bc126cf&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=nwjv2YnUYu3Z_VYJ6qTZRQ&expected_price_source=share&expected_price_currency=thb&expected_price=2740&marker=820590"
+    },
+    {
+      "id": "bkk-sin",
+      "category": "ตั๋วเครื่องบิน",
+      "routeOrPlace": "กรุงเทพฯ (BKK) - สิงคโปร์",
+      "title": "ตั๋วเริ่มต้น 2,206 บาท (TR)",
+      "detail": "ช่วงเดินทาง: ไป 2026-12-24 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿2,206",
+      "url": "https://www.aviasales.com/search/BKK2412SIN1?t=TR17981508001798163700000155BKKSIN_251aa0410bab956618b67f61fd6d36ec_5375&search_date=14122026&expected_price_uuid=01a2730e-59fd-8030-a039-5db93cca7c6c&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=pUYffSn0Egr2f8Up7x84Gw&expected_price_source=share&expected_price_currency=thb&expected_price=2206&marker=820590"
+    }
+  ]
+}
