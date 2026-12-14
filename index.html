@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ดีลเที่ยวคุ้ม | ตั๋วเครื่องบิน โรงแรม บัตรเที่ยว</title>
+  <title>ดีลเที่ยวคุ้ม | ตั๋วเครื่องบิน บัตรเที่ยว eSIM รถรับส่ง</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,32 +52,50 @@
   <script>
     const CONFIG = {
       siteName: "ดีลเที่ยวคุ้ม",
-      tagline: "คัดโปรตั๋วเครื่องบิน โรงแรมทำเลดี บัตรเข้าสถานที่ และ eSIM สำหรับคนวางแผนเที่ยว",
+      tagline: "รวมโปรตั๋วเครื่องบิน บัตรเข้าสถานที่ eSIM และรถรับส่งสนามบินสำหรับคนวางแผนเที่ยว",
       defaultBadgeText: "กำลังโหลดข้อมูลดีลล่าสุด...",
       footerNote: "หน้าเพจรวมข้อมูลและโปรโมชันการท่องเที่ยวเพื่อประกอบการวางแผนเดินทาง",
       dealsJsonPath: "./deals.json"
     };
 
-    const CATEGORIES = ["ทั้งหมด", "ตั๋วเครื่องบิน", "โรงแรม", "บัตรเที่ยว & eSIM"];
+    const CATEGORIES = ["ทั้งหมด", "ตั๋วเครื่องบิน", "บัตรเที่ยว", "eSIM", "รถรับส่ง"];
 
-    const STATIC_DEALS = [
+    const FALLBACK_DEALS = [
       {
-        id: "jp-hotel-01",
-        category: "โรงแรม",
-        routeOrPlace: "โตเกียว / โอซาก้า",
-        title: "คัดโรงแรมใกล้สถานีรถไฟ เดินทางสะดวก",
-        detail: "เน้นทำเลใกล้จุดขึ้นรถไฟและแหล่งของกิน เดินลากกระเป๋าไม่ไกล",
-        highlight: "ทำเลใกล้สถานี",
-        url: "https://www.agoda.com/"
+        id: "app-klook",
+        category: "บัตรเที่ยว",
+        routeOrPlace: "Klook - บัตรเที่ยวและกิจกรรม",
+        title: "ดีลบัตรสวนสนุก บัตรรถไฟ และพาสเดินทาง",
+        detail: "จองล่วงหน้าไม่ต้องต่อแถว เช็กโค้ดส่วนลดและโปรประจำเดือน",
+        highlight: "ดีลยอดนิยม",
+        url: "https://klook.tp.st/3oMLt9N4"
       },
       {
-        id: "klook-pass-01",
-        category: "บัตรเที่ยว & eSIM",
-        routeOrPlace: "ญี่ปุ่น / เอเชีย",
-        title: "บัตรสวนสนุก บัตรรถไฟ และ eSIM พร้อมใช้",
-        detail: "จองล่วงหน้าไม่ต้องต่อแถวหน้างาน พร้อมเน็ตใช้งานต่างประเทศทันทีที่แลนดิ้ง",
-        highlight: "พร้อมใช้งานทันที",
-        url: "https://www.klook.com/"
+        id: "app-kkday",
+        category: "บัตรเที่ยว",
+        routeOrPlace: "KKday - ทัวร์และบัตรเข้าสถานที่",
+        title: "โปรทัวร์วันเดียว บัตรเข้าชม และบริการท่องเที่ยว",
+        detail: "รวมแพ็กเกจเที่ยวเอเชียและยุโรปพร้อมส่วนลดพิเศษสำหรับจองออนไลน์",
+        highlight: "โปรออนไลน์",
+        url: "https://kkday.tp.st/jt8sKkbD"
+      },
+      {
+        id: "app-airalo",
+        category: "eSIM",
+        routeOrPlace: "Airalo - eSIM ต่างประเทศ",
+        title: "เน็ตต่างประเทศ eSIM ติดตั้งง่ายไม่ต้องเปลี่ยนซิม",
+        detail: "รองรับกว่า 200 ประเทศ เลือกแพ็กเกจรายวันหรือตามปริมาณเน็ตได้ทันที",
+        highlight: "พร้อมใช้ทันที",
+        url: "https://airalo.tp.st/U51BuNaC"
+      },
+      {
+        id: "app-gettransfer",
+        category: "รถรับส่ง",
+        routeOrPlace: "GetTransfer - รถรับส่งสนามบิน",
+        title: "จองรถรับส่งสนามบินและเช่ารถพร้อมคนขับล่วงหน้า",
+        detail: "เปรียบเทียบราคารถแต่ละรุ่นได้ล่วงหน้า เหมาะสำหรับเดินทางเป็นกลุ่มหรือมีสัมภาระ",
+        highlight: "จองล่วงหน้า",
+        url: "https://gettransfer.tp.st/Yx4GoRJo"
       }
     ];
   </script>
@@ -85,7 +103,7 @@
   <!-- === LOGIC === -->
   <script>
     let activeCategory = "ทั้งหมด";
-    let allDeals = [...STATIC_DEALS];
+    let allDeals = [...FALLBACK_DEALS];
 
     function initHeaderAndFooter() {
       document.title = `${CONFIG.siteName} | ${CONFIG.tagline}`;
@@ -107,15 +125,15 @@
         const data = await response.json();
         const botDeals = Array.isArray(data.deals) ? data.deals : [];
 
-        allDeals = [...botDeals, ...STATIC_DEALS];
+        allDeals = botDeals.length > 0 ? botDeals : [...FALLBACK_DEALS];
         badgeEl.textContent = data.updated_at
           ? `อัปเดตดีลล่าสุด: ${data.updated_at}`
           : "อัปเดตดีลท่องเที่ยวทุกวัน";
         bannerEl.classList.add("hidden");
       } catch (err) {
-        allDeals = [...STATIC_DEALS];
+        allDeals = [...FALLBACK_DEALS];
         badgeEl.textContent = "แสดงรายการแนะนำ (รอบอทอัปเดต)";
-        bannerEl.textContent = "ยังไม่มีข้อมูลไฟล์ deals.json จากบอทในรอบล่าสุด ระบบกำลังแสดงรายการแนะนำสำรอง";
+        bannerEl.textContent = "กำลังโหลดข้อมูลล่าสุดจากระบบ แสดงดีลจากพาร์ทเนอร์หลัก";
         bannerEl.classList.remove("hidden");
       }
 
@@ -207,3 +225,4 @@
   </script>
 </body>
 </html>
+
