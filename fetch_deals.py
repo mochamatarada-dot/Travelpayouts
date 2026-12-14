@@ -7,12 +7,12 @@ API_TOKEN = os.environ.get("TP_API_TOKEN", "")
 MARKER = "820590"
 
 ROUTES = [
-    {"code": "TYO", "name": "โตเกียว (ญี่ปุ่น)", "category": "ตั๋วเครื่องบิน"},
-    {"code": "OSA", "name": "โอซาก้า (ญี่ปุ่น)", "category": "ตั๋วเครื่องบิน"},
-    {"code": "SEL", "name": "โซล (เกาหลีใต้)", "category": "ตั๋วเครื่องบิน"},
-    {"code": "TPE", "name": "ไทเป (ไต้หวัน)", "category": "ตั๋วเครื่องบิน"},
-    {"code": "HKG", "name": "ฮ่องกง", "category": "ตั๋วเครื่องบิน"},
-    {"code": "SIN", "name": "สิงคโปร์", "category": "ตั๋วเครื่องบิน"},
+    {"code": "TYO", "name": "โตเกียว (ญี่ปุ่น)"},
+    {"code": "OSA", "name": "โอซาก้า (ญี่ปุ่น)"},
+    {"code": "SEL", "name": "โซล (เกาหลีใต้)"},
+    {"code": "TPE", "name": "ไทเป (ไต้หวัน)"},
+    {"code": "HKG", "name": "ฮ่องกง"},
+    {"code": "SIN", "name": "สิงคโปร์"},
 ]
 
 
@@ -47,15 +47,42 @@ def build_deals():
             sep = "&" if "?" in raw_link else "?"
             affiliate_url = f"https://www.aviasales.com{raw_link}{sep}marker={MARKER}"
 
-            dep_date = flight.get("departure_at", "")[:10]
-            ret_date = flight.get("return_at", "")[:10]
-            date_text = f"ไป {dep_date}" + (f" - กลับ {ret_date}" if ret_date else " (เที่ยวเดียว)")
+            dep = flight.get("departure_at", "")[:10]
+            ret = flight.get("return_at", "")[:10]
+            if ret:
+                date_text = f"ไป {dep} - กลับ {ret}"
+            else:
+                date_text = f"ไป {dep} (เที่ยวเดียว)"
+
             price = flight.get("price", 0)
             airline = flight.get("airline", "")
 
             deals.append({
                 "id": f"bkk-{route['code'].lower()}",
-                "category": route["category"],
-                "routeOrPlace": f"กรุงเทพฯ (BKK) ↔ {route['name']}",
+                "category": "ตั๋วเครื่องบิน",
+                "routeOrPlace": f"กรุงเทพฯ (BKK) - {route['name']}",
                 "title": f"ตั๋วเริ่มต้น {price:,} บาท ({airline})",
-                "detail": f"ช่วงเดินทาง: {date_text
+                "detail": f"ช่วงเดินทาง: {date_text} กดเช็กราคาล่าสุดได้เลย",
+                "highlight": f"เริ่มต้น ฿{price:,}",
+                "url": affiliate_url,
+            })
+        except Exception as e:
+            print(f"Error {route['code']}: {e}")
+
+    bkk_tz = timezone(timedelta(hours=7))
+    now_str = datetime.now(bkk_tz).strftime("%Y-%m-%d %H:%M ICT")
+    output = {
+        "updated_at": now_str,
+        "deals": deals,
+    }
+
+    with open("deals.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"Saved {len(deals)} deals to deals.json")
+
+
+if __name__ == "__main__":
+    if not API_TOKEN:
+        raise ValueError("Missing TP_API_TOKEN")
+    build_deals()
+    
