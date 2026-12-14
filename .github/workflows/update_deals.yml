@@ -1,0 +1,37 @@
+name: Update Travel Deals
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # 08:00 น. เวลาไทย
+  workflow_dispatch:    # กดรันเองได้จากแท็บ Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Fetch deals
+        env:
+          TP_API_TOKEN: ${{ secrets.TP_API_TOKEN }}
+        run: python fetch_deals.py
+
+      - name: Commit deals.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add deals.json
+          git diff --staged --quiet || git commit -m "chore: update travel deals"
+          git push
