@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 08:38 ICT",
+  "updated_at": "2026-12-21 09:08 ICT",
   "deals": [
     {
       "id": "bkk-tyo",
@@ -41,19 +41,19 @@
       "id": "bkk-hkg",
       "category": "ตั๋วเครื่องบิน",
       "routeOrPlace": "กรุงเทพฯ (BKK) - ฮ่องกง",
-      "title": "ตั๋วเริ่มต้น 2,680 บาท (SL)",
-      "detail": "ช่วงเดินทาง: ไป 2027-03-28 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
-      "highlight": "เริ่มต้น ฿2,680",
-      "url": "https://www.aviasales.com/search/BKK2803HKG1?t=SL18062475001806261300000170DMKHKG_015969885afe5526b382d4dea7095b6a_6555&search_date=13122026&expected_price_uuid=01a26e08-6f41-8030-2764-7ebebf6fbf02&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=JDFVl7OtdLwzmBh44G4vOg&expected_price_source=share&expected_price_currency=thb&expected_price=2680&marker=820590"
+      "title": "ตั๋วเริ่มต้น 2,861 บาท (SL)",
+      "detail": "ช่วงเดินทาง: ไป 2027-02-25 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿2,861",
+      "url": "https://www.aviasales.com/search/BKK2502HKG1?t=SL18035694001803583500000175DMKHKG_721bfcf67d83d7dcc8d4f3d72e282144_6964&search_date=20122026&expected_price_uuid=01a29379-148f-8030-679c-3215998e993d&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=mYixnsw_meuVI3CPGHt2Pw&expected_price_source=share&expected_price_currency=thb&expected_price=2861&marker=820590"
     },
     {
       "id": "bkk-sin",
       "category": "ตั๋วเครื่องบิน",
       "routeOrPlace": "กรุงเทพฯ (BKK) - สิงคโปร์",
-      "title": "ตั๋วเริ่มต้น 2,083 บาท (TR)",
-      "detail": "ช่วงเดินทาง: ไป 2027-02-05 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
-      "highlight": "เริ่มต้น ฿2,083",
-      "url": "https://www.aviasales.com/search/BKK0502SIN1?t=TR18018660001801878900000155BKKSIN_5e19d07940dc3c5cbe5755c928021edf_5071&search_date=19122026&expected_price_uuid=01a28ff4-8389-8031-289d-2e275568884c&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=pUYffSn0Egr2f8Up7x84Gw&expected_price_source=share&expected_price_currency=thb&expected_price=2083&marker=820590"
+      "title": "ตั๋วเริ่มต้น 2,315 บาท (TR)",
+      "detail": "ช่วงเดินทาง: ไป 2027-02-02 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿2,315",
+      "url": "https://www.aviasales.com/search/BKK0202SIN1?t=TR18015963001801609200000155BKKSIN_c308b0c34061c251ba38647d53bd9804_5635&search_date=20122026&expected_price_uuid=01a293b9-78c0-8030-eaf5-898168136185&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=VC_hwPxFF3DcSDlh64uHkg&expected_price_source=share&expected_price_currency=thb&expected_price=2315&marker=820590"
     },
     {
       "id": "app-klook",
