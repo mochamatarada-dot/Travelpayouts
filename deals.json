@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-26 13:55 ICT",
+  "updated_at": "2026-12-27 13:47 ICT",
   "deals": [
     {
       "id": "bkk-tyo",
       "category": "ตั๋วเครื่องบิน",
       "routeOrPlace": "กรุงเทพฯ (BKK) - โตเกียว (ญี่ปุ่น)",
-      "title": "ตั๋วเริ่มต้น 5,393 บาท (VJ)",
-      "detail": "ช่วงเดินทาง: ไป 2027-10-17 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
-      "highlight": "เริ่มต้น ฿5,393",
-      "url": "https://www.aviasales.com/search/BKK1710TYO1?t=VJ18237879001823907600001875BKKSGNHND_14ad8c92bc6fca6d1eef110a80a0d368_13039&search_date=25122026&expected_price_uuid=01a2acd9-95eb-8040-6caa-ad10ebd6ddee&static_fare_key=TY%7CP1_JW%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=dA-hC6LdRVK-NW4BZrnEzA&expected_price_source=share&expected_price_currency=thb&expected_price=5393&marker=820590"
+      "title": "ตั๋วเริ่มต้น 5,486 บาท (VJ)",
+      "detail": "ช่วงเดินทาง: ไป 2027-10-18 (เที่ยวเดียว) กดเช็กราคาล่าสุดได้เลย",
+      "highlight": "เริ่มต้น ฿5,486",
+      "url": "https://www.aviasales.com/search/BKK1810TYO1?t=VJ18238590001823907600000690BKKSGNHND_1c0ee9071120d3c4e1bc4e366bd6fb62_13262&search_date=24122026&expected_price_uuid=01a2a8b5-4783-8040-a0c2-507f1bfed159&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Oo03ltWdO7HDGbRrn7BUDg&expected_price_source=share&expected_price_currency=thb&expected_price=5486&marker=820590"
     },
     {
       "id": "bkk-osa",
